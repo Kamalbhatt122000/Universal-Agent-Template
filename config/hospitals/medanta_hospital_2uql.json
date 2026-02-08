@@ -1,0 +1,25 @@
+{
+  "client_id": "medanta_hospital_2uql",
+  "client_name": "Medanta Hospital",
+  "greeting": "Hello, thank you for calling Medanta Hospital. How may I assist you today?",
+  "phone_numbers": [
+    "1234567890"
+  ],
+  "language": {
+    "language": "english",
+    "accent": "neutral"
+  },
+  "voice": {
+    "tone": "professional",
+    "speech_rate": 1.0
+  },
+  "sector": {
+    "sector": "healthcare"
+  },
+  "role": {
+    "role": "receptionist"
+  },
+  "custom_instructions": null,
+  "updated_at": "2026-02-08T15:35:21.529192",
+  "created_at": "2026-02-08T15:35:21.529192"
+}

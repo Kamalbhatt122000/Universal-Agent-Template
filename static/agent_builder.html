@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Builder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-input: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #475569;
+            --accent-healthcare: #ef4444;
+            --accent-hospitality: #f59e0b;
+            --accent-legal: #8b5cf6;
+            --accent-financial: #10b981;
+            --accent-education: #3b82f6;
+            --accent-retail: #ec4899;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1a2e 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-header .icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .card-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+
+            .form-row,
+            .form-row-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Sector Grid */
+        .sector-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 16px;
+        }
+
+        .sector-card {
+            padding: 20px;
+            background: var(--bg-input);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .sector-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .sector-card.selected {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.15);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+        }
+
+        .sector-card .emoji {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .sector-card .name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Role Grid */
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .role-card {
+            padding: 16px;
+            background: var(--bg-input);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .role-card:hover {
+            border-color: var(--primary-light);
+        }
+
+        .role-card.selected {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.15);
+        }
+
+        .role-card .title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .role-card .desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .btn-group .btn {
+            flex: 1;
+        }
+
+        /* Slider */
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .slider-container input[type="range"] {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 8px;
+            background: var(--bg-input);
+            border-radius: 4px;
+            border: none;
+        }
+
+        .slider-container input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .slider-value {
+            min-width: 40px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-light);
+        }
+
+        /* Alert */
+        .alert {
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Phone tags */
+        .phone-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .phone-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 20px;
+            font-size: 0.875rem;
+        }
+
+        .phone-tag button {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .phone-input-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .phone-input-row input {
+            flex: 1;
+        }
+
+        /* Calendar status */
+        .calendar-status {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: var(--bg-input);
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .calendar-status.connected {
+            border: 1px solid var(--success);
+        }
+
+        .calendar-status.disconnected {
+            border: 1px solid var(--warning);
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .status-dot.connected {
+            background: var(--success);
+        }
+
+        .status-dot.disconnected {
+            background: var(--warning);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* Preview */
+        .preview-box {
+            background: var(--bg-input);
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .preview-box h4 {
+            margin-bottom: 12px;
+            color: var(--primary-light);
+        }
+
+        .preview-box p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Call Modal */
+        .call-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .call-modal-content {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .call-avatar {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse-ring 2s infinite;
+        }
+
+        .call-avatar-inner {
+            font-size: 48px;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 20px rgba(99, 102, 241, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+            }
+        }
+
+        .call-modal-content h2 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .call-status {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .call-timer {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 32px;
+            color: var(--success);
+        }
+
+        .call-controls {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+        }
+
+        .call-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--bg-card);
+        }
+
+        .call-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .call-btn-end {
+            background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%);
+            transform: rotate(135deg);
+        }
+
+        .call-btn.muted {
+            background: var(--danger);
+        }
+
+        /* Agent list */
+        .agent-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .agent-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            background: var(--bg-input);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .agent-item:hover {
+            border-color: var(--primary);
+        }
+
+        .agent-info h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .agent-info p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .agent-badges {
+            display: flex;
+            gap: 8px;
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .badge-sector {
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--primary-light);
+        }
+
+        .badge-role {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+        }
+
+        .tab:hover {
+            border-color: var(--primary);
+        }
+
+        .tab.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 AI Agent Builder</h1>
+            <p>Create and configure intelligent voice agents for any business</p>
+        </div>
+
+        <!-- Alerts -->
+        <div id="alertSuccess" class="alert alert-success hidden">
+            <span>✓</span>
+            <span id="successMessage">Agent created successfully!</span>
+        </div>
+        <div id="alertError" class="alert alert-error hidden">
+            <span>✕</span>
+            <span id="errorMessage">An error occurred.</span>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('agents')">My Agents</div>
+            <div class="tab" onclick="showTab('create')">+ Create Agent</div>
+        </div>
+
+        <!-- Agent List Section -->
+        <div id="agentListSection">
+            <div class="card">
+                <div class="card-header">
+                    <div class="icon">🤖</div>
+                    <h2>Your Agents</h2>
+                </div>
+                <div id="agentList" class="agent-list">
+                    <p style="color: var(--text-secondary); text-align: center; padding: 20px;">
+                        Loading agents...
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Agent Form -->
+        <div id="createAgentSection" class="hidden">
+            <form id="agentForm">
+                <!-- Step 1: Business Sector -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon">🏢</div>
+                        <h2>Step 1: Choose Business Sector</h2>
+                    </div>
+                    <div class="sector-grid">
+                        <div class="sector-card" data-sector="healthcare" onclick="selectSector('healthcare')">
+                            <div class="emoji">🏥</div>
+                            <div class="name">Healthcare</div>
+                        </div>
+                        <div class="sector-card" data-sector="hospitality" onclick="selectSector('hospitality')">
+                            <div class="emoji">🏨</div>
+                            <div class="name">Hospitality</div>
+                        </div>
+                        <div class="sector-card" data-sector="restaurant" onclick="selectSector('restaurant')">
+                            <div class="emoji">🍽️</div>
+                            <div class="name">Restaurant</div>
+                        </div>
+                        <div class="sector-card" data-sector="legal" onclick="selectSector('legal')">
+                            <div class="emoji">⚖️</div>
+                            <div class="name">Legal</div>
+                        </div>
+                        <div class="sector-card" data-sector="financial_services"
+                            onclick="selectSector('financial_services')">
+                            <div class="emoji">🏦</div>
+                            <div class="name">Financial</div>
+                        </div>
+                        <div class="sector-card" data-sector="education" onclick="selectSector('education')">
+                            <div class="emoji">🎓</div>
+                            <div class="name">Education</div>
+                        </div>
+                        <div class="sector-card" data-sector="retail" onclick="selectSector('retail')">
+                            <div class="emoji">🛒</div>
+                            <div class="name">Retail</div>
+                        </div>
+                        <div class="sector-card" data-sector="general" onclick="selectSector('general')">
+                            <div class="emoji">💼</div>
+                            <div class="name">General</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Agent Role -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon">👤</div>
+                        <h2>Step 2: Select Agent Role</h2>
+                    </div>
+                    <div class="role-grid">
+                        <div class="role-card" data-role="receptionist" onclick="selectRole('receptionist')">
+                            <div class="title">📋 Receptionist</div>
+                            <div class="desc">Manages appointments & inquiries</div>
+                        </div>
+                        <div class="role-card" data-role="customer_support" onclick="selectRole('customer_support')">
+                            <div class="title">🎧 Customer Support</div>
+                            <div class="desc">Resolves issues & questions</div>
+                        </div>
+                        <div class="role-card" data-role="sales_assistant" onclick="selectRole('sales_assistant')">
+                            <div class="title">💰 Sales Assistant</div>
+                            <div class="desc">Helps find products/services</div>
+                        </div>
+                        <div class="role-card" data-role="information_desk" onclick="selectRole('information_desk')">
+                            <div class="title">ℹ️ Information Desk</div>
+                            <div class="desc">Provides info & directions</div>
+                        </div>
+                        <div class="role-card" data-role="expert_assistant" onclick="selectRole('expert_assistant')">
+                            <div class="title">🧠 Expert Assistant</div>
+                            <div class="desc">Detailed guidance & expertise</div>
+                        </div>
+                        <div class="role-card" data-role="virtual_agent" onclick="selectRole('virtual_agent')">
+                            <div class="title">🤖 Virtual Agent</div>
+                            <div class="desc">General-purpose AI assistant</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Basic Info -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon">📝</div>
+                        <h2>Step 3: Agent Details</h2>
+                    </div>
+
+                    <input type="hidden" id="editingAgentId">
+                    <input type="hidden" id="agentId">
+
+                    <div class="form-group">
+                        <label for="agentName">Business Name *</label>
+                        <input type="text" id="agentName"
+                            placeholder="Enter your business name (e.g., Apollo Hospital, Grand Hotel)" required>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 8px;">
+                            The greeting will be automatically generated based on your business name and selected tone.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 4: Voice & Language -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon">🎤</div>
+                        <h2>Step 4: Voice & Language</h2>
+                    </div>
+
+                    <div class="form-row-3">
+                        <div class="form-group">
+                            <label for="language">Language</label>
+                            <select id="language">
+                                <option value="english">English</option>
+                                <option value="french">French</option>
+                                <option value="german">German</option>
+                                <option value="spanish">Spanish</option>
+                                <option value="italian">Italian</option>
+                                <option value="portuguese">Portuguese</option>
+                                <option value="arabic">Arabic</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="voiceTone">Voice Tone</label>
+                            <select id="voiceTone">
+                                <option value="professional">Professional</option>
+                                <option value="friendly">Friendly</option>
+                                <option value="calm">Calm</option>
+                                <option value="reassuring">Reassuring</option>
+                                <option value="neutral">Neutral</option>
+                                <option value="authoritative">Authoritative</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="speechRate">Speech Rate</label>
+                            <div class="slider-container">
+                                <input type="range" id="speechRate" min="0.5" max="1.5" step="0.1" value="1.0">
+                                <span class="slider-value" id="speechRateValue">1.0x</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="formalityLevel">Formality Level</label>
+                            <div class="slider-container">
+                                <span style="font-size:0.8rem">Casual</span>
+                                <input type="range" id="formalityLevel" min="1" max="10" value="5">
+                                <span style="font-size:0.8rem">Formal</span>
+                                <span class="slider-value" id="formalityValue">5</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="empathyLevel">Empathy Level</label>
+                            <div class="slider-container">
+                                <span style="font-size:0.8rem">Factual</span>
+                                <input type="range" id="empathyLevel" min="1" max="10" value="5">
+                                <span style="font-size:0.8rem">Empathetic</span>
+                                <span class="slider-value" id="empathyValue">5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Healthcare-specific: Hospital Configuration -->
+                <div id="healthcareSection" style="display: none;">
+                    <!-- Phone Numbers Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="icon" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">📞
+                            </div>
+                            <h2>Phone Numbers</h2>
+                        </div>
+
+                        <p style="color: var(--text-secondary); margin-bottom: 16px;">
+                            Add the phone numbers that will route to this hospital's agent.
+                        </p>
+
+                        <div class="phone-input-row">
+                            <input type="tel" id="phoneInput" placeholder="+91-1111-111111">
+                            <button type="button" class="btn btn-primary" onclick="addPhoneNumber()">Add</button>
+                        </div>
+
+                        <div id="phoneList" class="phone-list"></div>
+                    </div>
+
+                    <!-- Google Calendar Integration Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">📅
+                            </div>
+                            <h2>Google Calendar Integration</h2>
+                        </div>
+
+                        <p style="color: var(--text-secondary); margin-bottom: 16px;">
+                            Connect your Google Calendar to enable appointment booking.
+                        </p>
+
+                        <div id="calendarStatus" class="calendar-status disconnected">
+                            <div class="status-dot disconnected"></div>
+                            <div>
+                                <strong id="calendarStatusText">Not Connected</strong>
+                                <p id="calendarStatusDesc" style="font-size: 0.875rem; color: var(--text-secondary);">
+                                    Save the agent first, then connect your Google Calendar
+                                </p>
+                            </div>
+                        </div>
+
+                        <button type="button" id="connectCalendarBtn" class="btn btn-success btn-full"
+                            onclick="connectGoogleCalendar()" disabled>
+                            🔗 Connect Google Calendar
+                        </button>
+                        <button type="button" id="disconnectCalendarBtn" class="btn btn-danger btn-full hidden"
+                            onclick="disconnectGoogleCalendar()">
+                            ✕ Disconnect Calendar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Custom Instructions -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon">⚙️</div>
+                        <h2>Custom Instructions (Optional)</h2>
+                    </div>
+                    <div class="form-group">
+                        <label for="customInstructions">Additional Instructions for the Agent</label>
+                        <textarea id="customInstructions"
+                            placeholder="Add any specific instructions or information the agent should know..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Preview & Actions -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon" style="background: linear-gradient(135deg, var(--success) 0%, #059669 100%);">
+                            ✨</div>
+                        <h2>Preview & Create</h2>
+                    </div>
+
+                    <div class="preview-box" id="previewBox">
+                        <h4>Agent Preview</h4>
+                        <p id="previewText">Configure your agent above to see a preview of its greeting.</p>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary btn-full">
+                            💾 Create Agent
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Call Modal -->
+    <div id="callModal" class="call-modal hidden">
+        <div class="call-modal-content">
+            <div class="call-avatar">
+                <div class="call-avatar-inner" id="callAvatar">🤖</div>
+            </div>
+            <h2 id="callAgentName">Connecting...</h2>
+            <p id="callStatus" class="call-status">Initializing call...</p>
+            <div id="callTimer" class="call-timer hidden">00:00</div>
+            <div class="call-controls">
+                <button id="muteBtn" class="call-btn" onclick="toggleMute()" title="Mute">🎤</button>
+                <button id="endCallBtn" class="call-btn call-btn-end" onclick="endCall()" title="End Call">📞</button>
+            </div>
+            <audio id="remoteAudio" autoplay></audio>
+        </div>
+    </div>
+
+    <!-- LiveKit SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/livekit-client@2.1.2/dist/livekit-client.umd.min.js"></script>
+
+    <script>
+        // Configuration
+        const API_BASE = window.location.origin;
+
+        // State
+        let selectedSector = null;
+        let selectedRole = null;
+        let phoneNumbers = [];
+        let currentAgentId = null;
+        let calendarConnected = false;
+
+        // Voice call state
+        let livekitRoom = null;
+        let callStartTime = null;
+        let callTimerInterval = null;
+        let isMuted = false;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAgents();
+            document.getElementById('agentForm').addEventListener('submit', createAgent);
+
+            // Slider updates
+            document.getElementById('speechRate').addEventListener('input', (e) => {
+                document.getElementById('speechRateValue').textContent = e.target.value + 'x';
+                updatePreview();
+            });
+            document.getElementById('formalityLevel').addEventListener('input', (e) => {
+                document.getElementById('formalityValue').textContent = e.target.value;
+                updatePreview();
+            });
+            document.getElementById('empathyLevel').addEventListener('input', (e) => {
+                document.getElementById('empathyValue').textContent = e.target.value;
+                updatePreview();
+            });
+
+            // Other updates
+            ['agentName', 'voiceTone'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('input', updatePreview);
+            });
+        });
+
+        // Generate agent ID from business name
+        function generateAgentId(businessName) {
+            const baseId = businessName
+                .toLowerCase()
+                .replace(/[^a-z0-9\s]/g, '')  // Remove special chars
+                .replace(/\s+/g, '_')          // Replace spaces with underscores
+                .substring(0, 30);             // Limit length
+            const randomSuffix = Math.random().toString(36).substring(2, 6);
+            return `${baseId}_${randomSuffix}`;
+        }
+
+        // Generate professional greeting based on business name, tone, and role
+        function generateGreeting(businessName, tone, role) {
+            // Role-specific greeting templates
+            const roleGreetings = {
+                'receptionist': {
+                    'professional': `Hello, thank you for calling ${businessName}. This is the reception desk. How may I assist you today?`,
+                    'friendly': `Hi there! Welcome to ${businessName}! I'm here at the front desk to help. What can I do for you?`,
+                    'calm': `Hello, and thank you for reaching ${businessName}. I'm your receptionist and I'm here to help you.`,
+                    'reassuring': `Hello, you've reached the reception at ${businessName}. I'm here to help with whatever you need.`,
+                    'neutral': `Hello, this is the reception desk at ${businessName}. How may I help you?`,
+                    'authoritative': `Good day. You've reached the reception at ${businessName}. How may I direct your call?`
+                },
+                'customer_support': {
+                    'professional': `Hello, thank you for contacting ${businessName} customer support. How may I assist you today?`,
+                    'friendly': `Hi! Thanks for reaching out to ${businessName} support! I'm here to help. What's going on?`,
+                    'calm': `Hello, thank you for calling ${businessName} support. I'm here to help resolve any concerns you may have.`,
+                    'reassuring': `Hello, you've reached ${businessName} customer support. Don't worry, I'm here to help you with any issues.`,
+                    'neutral': `Hello, ${businessName} customer support. How can I help you today?`,
+                    'authoritative': `Good day. This is ${businessName} customer support. Please describe your issue and I'll assist you.`
+                },
+                'sales_assistant': {
+                    'professional': `Hello, thank you for calling ${businessName}. I'm your sales assistant. How may I help you find what you're looking for?`,
+                    'friendly': `Hi there! Welcome to ${businessName}! I'd love to help you find exactly what you need. What are you looking for today?`,
+                    'calm': `Hello, thank you for reaching out to ${businessName}. I'm here to help you explore our products and services.`,
+                    'reassuring': `Hello, you've reached ${businessName}. I'm here to help you find the perfect solution for your needs.`,
+                    'neutral': `Hello, ${businessName} sales. How may I assist you with your purchase today?`,
+                    'authoritative': `Good day. This is ${businessName} sales department. I can help you find the right solution. What are you looking for?`
+                },
+                'information_desk': {
+                    'professional': `Hello, thank you for calling ${businessName} information desk. What information can I provide for you today?`,
+                    'friendly': `Hi! You've reached the info desk at ${businessName}! What would you like to know?`,
+                    'calm': `Hello, welcome to ${businessName}. I'm at the information desk and happy to answer any questions.`,
+                    'reassuring': `Hello, you've reached the information desk at ${businessName}. I'm here to help with any questions you have.`,
+                    'neutral': `Hello, ${businessName} information. How can I help you?`,
+                    'authoritative': `Good day. This is the ${businessName} information desk. What information do you require?`
+                },
+                'expert_assistant': {
+                    'professional': `Hello, thank you for calling ${businessName}. I'm your expert advisor. How may I assist you today?`,
+                    'friendly': `Hi! Thanks for reaching ${businessName}! I'm here to provide expert guidance. What questions do you have?`,
+                    'calm': `Hello, welcome to ${businessName}. I'm here to provide detailed guidance on any questions you may have.`,
+                    'reassuring': `Hello, you've reached ${businessName}. I'm your expert advisor and I'm here to help guide you.`,
+                    'neutral': `Hello, ${businessName} expert assistance. What would you like to know?`,
+                    'authoritative': `Good day. This is ${businessName} expert advisory. I'm here to provide authoritative guidance. How can I assist?`
+                },
+                'virtual_agent': {
+                    'professional': `Hello, thank you for calling ${businessName}. I'm your virtual assistant. How may I assist you today?`,
+                    'friendly': `Hi there! Welcome to ${businessName}! I'm your AI assistant. How can I help you?`,
+                    'calm': `Hello, and thank you for reaching out to ${businessName}. I'm your virtual assistant and I'm here to help.`,
+                    'reassuring': `Hello, you've reached ${businessName}. I'm your virtual assistant, here to help with whatever you need.`,
+                    'neutral': `Hello, this is ${businessName} virtual assistant. How may I help you?`,
+                    'authoritative': `Good day. You've reached ${businessName} automated assistant. How may I be of service?`
+                }
+            };
+
+            // Get role-specific greeting or fallback to generic
+            const roleGreeting = roleGreetings[role];
+            if (roleGreeting && roleGreeting[tone]) {
+                return roleGreeting[tone];
+            }
+
+            // Fallback generic greetings
+            const genericGreetings = {
+                'professional': `Hello, thank you for calling ${businessName}. How may I assist you today?`,
+                'friendly': `Hi there! Welcome to ${businessName}! How can I help you today?`,
+                'calm': `Hello, and thank you for reaching out to ${businessName}. I'm here to help you.`,
+                'reassuring': `Hello, you've reached ${businessName}. I'm here to help with whatever you need today.`,
+                'neutral': `Hello, this is ${businessName}. How may I help you?`,
+                'authoritative': `Good day. You've reached ${businessName}. How may I be of assistance?`
+            };
+            return genericGreetings[tone] || `Hello, thank you for calling ${businessName}. How may I assist you today?`;
+        }
+
+        // Tab switching
+        function showTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            if (tab === 'agents') {
+                document.querySelectorAll('.tab')[0].classList.add('active');
+                document.getElementById('agentListSection').classList.remove('hidden');
+                document.getElementById('createAgentSection').classList.add('hidden');
+                loadAgents();
+            } else {
+                document.querySelectorAll('.tab')[1].classList.add('active');
+                document.getElementById('agentListSection').classList.add('hidden');
+                document.getElementById('createAgentSection').classList.remove('hidden');
+                resetForm();
+            }
+        }
+
+        // Sector selection
+        function selectSector(sector) {
+            selectedSector = sector;
+            document.querySelectorAll('.sector-card').forEach(c => c.classList.remove('selected'));
+            document.querySelector(`[data-sector="${sector}"]`).classList.add('selected');
+
+            // Show healthcare section only for healthcare
+            const healthcareSection = document.getElementById('healthcareSection');
+            healthcareSection.style.display = (sector === 'healthcare') ? 'block' : 'none';
+
+            updatePreview();
+        }
+
+        // Role selection
+        function selectRole(role) {
+            selectedRole = role;
+            document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+            document.querySelector(`[data-role="${role}"]`).classList.add('selected');
+            updatePreview();
+        }
+
+        // Phone numbers
+        function addPhoneNumber() {
+            const input = document.getElementById('phoneInput');
+            const phone = input.value.trim();
+            if (phone && !phoneNumbers.includes(phone)) {
+                phoneNumbers.push(phone);
+                renderPhoneNumbers();
+                input.value = '';
+            }
+        }
+
+        function removePhoneNumber(phone) {
+            phoneNumbers = phoneNumbers.filter(p => p !== phone);
+            renderPhoneNumbers();
+        }
+
+        function renderPhoneNumbers() {
+            const list = document.getElementById('phoneList');
+            list.innerHTML = phoneNumbers.map(phone => `
+                <span class="phone-tag">
+                    📞 ${phone}
+                    <button type="button" onclick="removePhoneNumber('${phone}')">&times;</button>
+                </span>
+            `).join('');
+        }
+
+        // Preview
+        function updatePreview() {
+            const name = document.getElementById('agentName').value || 'Your Business';
+            const tone = document.getElementById('voiceTone').value;
+            const sector = selectedSector || 'general';
+            const role = selectedRole || 'virtual_agent';
+
+            // Use the auto-generated greeting with role
+            const previewGreeting = generateGreeting(name, tone, role);
+
+            document.getElementById('previewText').innerHTML = `
+                <strong>Sector:</strong> ${sector.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}<br>
+                <strong>Role:</strong> ${role.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}<br>
+                <strong>Greeting:</strong> "${previewGreeting}"
+            `;
+        }
+
+        // Load agents
+        async function loadAgents() {
+            try {
+                const response = await fetch(`${API_BASE}/api/hospitals`);
+                const agents = await response.json();
+                renderAgentList(agents);
+            } catch (error) {
+                console.error('Error loading agents:', error);
+                document.getElementById('agentList').innerHTML = `
+                    <p style="color: var(--text-secondary); text-align: center; padding: 20px;">
+                        No agents configured yet. Click "Create Agent" to get started.
+                    </p>
+                `;
+            }
+        }
+
+        function renderAgentList(agents) {
+            const list = document.getElementById('agentList');
+            if (!agents || agents.length === 0) {
+                list.innerHTML = `
+                    <p style="color: var(--text-secondary); text-align: center; padding: 20px;">
+                        No agents configured yet. Click "Create Agent" to get started.
+                    </p>
+                `;
+                return;
+            }
+
+            list.innerHTML = agents.map(a => `
+                <div class="agent-item" onclick="editAgent('${a.client_id}')">
+                    <div class="agent-info">
+                        <h3>${a.client_name}</h3>
+                        <p>${a.greeting || 'Default greeting'}</p>
+                    </div>
+                    <div class="agent-badges">
+                        <span class="badge badge-sector">${a.sector?.sector || 'general'}</span>
+                        <span class="badge badge-role">${a.role?.role || 'virtual_agent'}</span>
+                        <button class="btn btn-success" style="padding: 8px 16px; font-size: 0.85rem;" onclick="event.stopPropagation(); talkToAgentDirect('${a.client_id}', '${a.client_name}')">
+                            🎤 Talk
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Reset form
+        function resetForm() {
+            currentAgentId = null;
+            selectedSector = null;
+            selectedRole = null;
+            phoneNumbers = [];
+            document.getElementById('agentForm').reset();
+            document.querySelectorAll('.sector-card').forEach(c => c.classList.remove('selected'));
+            document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+            document.getElementById('healthcareSection').style.display = 'none';
+            renderPhoneNumbers();
+            document.getElementById('connectCalendarBtn').disabled = true;
+            updateCalendarStatus(false);
+            document.querySelectorAll('.tab')[1].textContent = '+ Create Agent';
+            updatePreview();
+        }
+
+        // Edit agent
+        async function editAgent(agentId) {
+            try {
+                const response = await fetch(`${API_BASE}/api/hospitals/${agentId}`);
+                const agent = await response.json();
+
+                showTab('create');
+                document.querySelectorAll('.tab')[1].textContent = 'Edit Agent';
+
+                currentAgentId = agentId;
+                document.getElementById('editingAgentId').value = agentId;
+                document.getElementById('agentId').value = agent.client_id;
+                document.getElementById('agentName').value = agent.client_name;
+                document.getElementById('language').value = agent.language?.language || 'english';
+                document.getElementById('voiceTone').value = agent.voice?.tone || 'professional';
+
+                if (agent.sector?.sector) selectSector(agent.sector.sector);
+                if (agent.role?.role) selectRole(agent.role.role);
+
+                phoneNumbers = agent.phone_numbers || [];
+                renderPhoneNumbers();
+
+                // Enable calendar button and check status
+                document.getElementById('connectCalendarBtn').disabled = false;
+                checkCalendarStatus();
+
+                updatePreview();
+
+            } catch (error) {
+                console.error('Error loading agent:', error);
+                showError('Error loading agent details');
+            }
+        }
+
+        // Create agent
+        async function createAgent(e) {
+            e.preventDefault();
+
+            if (!selectedSector) {
+                showError('Please select a business sector');
+                return;
+            }
+            if (!selectedRole) {
+                showError('Please select an agent role');
+                return;
+            }
+
+            const businessName = document.getElementById('agentName').value.trim();
+            if (!businessName) {
+                showError('Please enter a business name');
+                return;
+            }
+
+            // Auto-generate agent ID from business name
+            const generatedId = currentAgentId || generateAgentId(businessName);
+
+            // Auto-generate greeting based on tone, role, and business name
+            const tone = document.getElementById('voiceTone').value;
+            const greeting = generateGreeting(businessName, tone, selectedRole);
+
+            const data = {
+                client_id: generatedId,
+                client_name: businessName,
+                greeting: greeting,
+                phone_numbers: phoneNumbers,
+                language: { language: document.getElementById('language').value },
+                voice: {
+                    tone: tone,
+                    speech_rate: parseFloat(document.getElementById('speechRate').value)
+                },
+                sector: { sector: selectedSector },
+                role: { role: selectedRole },
+                custom_instructions: document.getElementById('customInstructions').value || null
+            };
+
+            try {
+                const method = currentAgentId ? 'PUT' : 'POST';
+                const url = currentAgentId
+                    ? `${API_BASE}/api/hospitals/${currentAgentId}`
+                    : `${API_BASE}/api/hospitals`;
+
+                const response = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    const isNew = !currentAgentId;
+                    currentAgentId = data.client_id;
+                    showSuccess(`Agent ${isNew ? 'created' : 'updated'} successfully!`);
+
+                    // Redirect to agents list after a short delay
+                    setTimeout(() => {
+                        showTab('agents');
+                    }, 1500);
+                } else {
+                    const error = await response.json();
+                    showError(error.detail || 'Error saving agent');
+                }
+            } catch (error) {
+                showError('Error saving agent: ' + error.message);
+            }
+        }
+
+        // Talk to agent
+        async function talkToAgent() {
+            const agentId = document.getElementById('agentId').value;
+            const agentName = document.getElementById('agentName').value;
+            if (!agentId || !currentAgentId) {
+                showError('Please save the agent first');
+                return;
+            }
+            await startCall(agentId, agentName);
+        }
+
+        async function talkToAgentDirect(agentId, agentName) {
+            await startCall(agentId, agentName);
+        }
+
+        async function startCall(agentId, agentName) {
+            const modal = document.getElementById('callModal');
+            modal.classList.remove('hidden');
+            document.getElementById('callAgentName').textContent = agentName || 'AI Agent';
+            document.getElementById('callStatus').textContent = 'Getting call token...';
+            document.getElementById('callTimer').classList.add('hidden');
+            document.getElementById('callTimer').textContent = '00:00';
+
+            try {
+                const response = await fetch(`${API_BASE}/api/hospitals/${agentId}/call/token`, { method: 'POST' });
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.detail || 'Failed to get call token');
+                }
+
+                const data = await response.json();
+                document.getElementById('callStatus').textContent = 'Connecting to room...';
+
+                livekitRoom = new LivekitClient.Room({
+                    audioCaptureDefaults: { autoGainControl: true, echoCancellation: true, noiseSuppression: true }
+                });
+
+                livekitRoom.on(LivekitClient.RoomEvent.Connected, () => {
+                    document.getElementById('callStatus').textContent = 'Waiting for agent...';
+                });
+
+                livekitRoom.on(LivekitClient.RoomEvent.ParticipantConnected, (participant) => {
+                    if (participant.identity.includes('agent') || participant.identity.includes('worker')) {
+                        document.getElementById('callStatus').textContent = 'Agent connected, waiting for response...';
+                        // Don't start timer here - wait for audio
+                    }
+                });
+
+                livekitRoom.on(LivekitClient.RoomEvent.TrackSubscribed, (track, publication, participant) => {
+                    if (track.kind === 'audio') {
+                        const audioElement = document.getElementById('remoteAudio');
+                        track.attach(audioElement);
+
+                        // Start timer when audio actually plays
+                        audioElement.onplay = () => {
+                            if (!callStartTime) {
+                                document.getElementById('callStatus').textContent = 'In call with agent';
+                                startCallTimer();
+                            }
+                        };
+
+                        // Also listen for audio data as backup
+                        if (!callStartTime) {
+                            // Small delay to ensure audio is actually playing
+                            setTimeout(() => {
+                                if (!callStartTime && audioElement.readyState >= 2) {
+                                    document.getElementById('callStatus').textContent = 'In call with agent';
+                                    startCallTimer();
+                                }
+                            }, 500);
+                        }
+                    }
+                });
+
+                // Start timer when we receive audio data
+                livekitRoom.on(LivekitClient.RoomEvent.ActiveSpeakersChanged, (speakers) => {
+                    if (speakers.length > 0 && !callStartTime) {
+                        const hasAgentSpeaking = speakers.some(s =>
+                            s.identity.includes('agent') || s.identity.includes('worker')
+                        );
+                        if (hasAgentSpeaking) {
+                            document.getElementById('callStatus').textContent = 'In call with agent';
+                            startCallTimer();
+                        }
+                    }
+                });
+
+                livekitRoom.on(LivekitClient.RoomEvent.Disconnected, () => endCall());
+
+                await livekitRoom.connect(`wss://${data.livekit_url}`, data.token);
+                document.getElementById('callStatus').textContent = 'Publishing audio...';
+                await livekitRoom.localParticipant.setMicrophoneEnabled(true);
+                document.getElementById('callStatus').textContent = 'Waiting for agent to respond...';
+
+            } catch (error) {
+                console.error('Error starting call:', error);
+                showError('Failed to start call: ' + error.message);
+                modal.classList.add('hidden');
+            }
+        }
+
+        function startCallTimer() {
+            callStartTime = Date.now();
+            document.getElementById('callTimer').classList.remove('hidden');
+            callTimerInterval = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - callStartTime) / 1000);
+                const minutes = Math.floor(elapsed / 60).toString().padStart(2, '0');
+                const seconds = (elapsed % 60).toString().padStart(2, '0');
+                document.getElementById('callTimer').textContent = `${minutes}:${seconds}`;
+            }, 1000);
+        }
+
+        async function endCall() {
+            if (callTimerInterval) { clearInterval(callTimerInterval); callTimerInterval = null; }
+            callStartTime = null;
+            if (livekitRoom) { await livekitRoom.disconnect(); livekitRoom = null; }
+            isMuted = false;
+            document.getElementById('muteBtn').classList.remove('muted');
+            document.getElementById('muteBtn').textContent = '🎤';
+            document.getElementById('callModal').classList.add('hidden');
+            document.getElementById('callTimer').textContent = '00:00';
+        }
+
+        async function toggleMute() {
+            if (!livekitRoom) return;
+            isMuted = !isMuted;
+            await livekitRoom.localParticipant.setMicrophoneEnabled(!isMuted);
+            const muteBtn = document.getElementById('muteBtn');
+            muteBtn.classList.toggle('muted', isMuted);
+            muteBtn.textContent = isMuted ? '🔇' : '🎤';
+        }
+
+        // Google Calendar
+        async function connectGoogleCalendar() {
+            const agentId = currentAgentId || document.getElementById('agentId').value;
+            if (!agentId) {
+                showError('Please save the agent first');
+                return;
+            }
+            try {
+                const response = await fetch(`${API_BASE}/api/hospitals/${agentId}/calendar/auth-url`);
+                if (!response.ok) throw new Error('Failed to get auth URL');
+                const data = await response.json();
+                window.open(data.auth_url, 'Connect Google Calendar', 'width=600,height=700');
+            } catch (error) {
+                showError('Error connecting calendar: ' + error.message);
+            }
+        }
+
+        async function disconnectGoogleCalendar() {
+            const agentId = currentAgentId || document.getElementById('agentId').value;
+            if (!agentId) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/hospitals/${agentId}/calendar/disconnect`, {
+                    method: 'POST'
+                });
+                if (response.ok) {
+                    updateCalendarStatus(false);
+                    showSuccess('Google Calendar disconnected');
+                } else {
+                    throw new Error('Failed to disconnect');
+                }
+            } catch (error) {
+                showError('Error disconnecting calendar: ' + error.message);
+            }
+        }
+
+        function updateCalendarStatus(connected, email = null) {
+            calendarConnected = connected;
+            const statusDiv = document.getElementById('calendarStatus');
+            const statusDot = statusDiv.querySelector('.status-dot');
+            const statusText = document.getElementById('calendarStatusText');
+            const statusDesc = document.getElementById('calendarStatusDesc');
+            const connectBtn = document.getElementById('connectCalendarBtn');
+            const disconnectBtn = document.getElementById('disconnectCalendarBtn');
+
+            if (connected) {
+                statusDiv.classList.remove('disconnected');
+                statusDiv.classList.add('connected');
+                statusDot.classList.remove('disconnected');
+                statusDot.classList.add('connected');
+                statusText.textContent = 'Connected';
+                statusDesc.textContent = email ? `Connected to ${email}` : 'Calendar is connected';
+                connectBtn.classList.add('hidden');
+                disconnectBtn.classList.remove('hidden');
+            } else {
+                statusDiv.classList.remove('connected');
+                statusDiv.classList.add('disconnected');
+                statusDot.classList.remove('connected');
+                statusDot.classList.add('disconnected');
+                statusText.textContent = 'Not Connected';
+                statusDesc.textContent = 'Click below to connect your Google Calendar';
+                connectBtn.classList.remove('hidden');
+                disconnectBtn.classList.add('hidden');
+            }
+        }
+
+        async function checkCalendarStatus() {
+            const agentId = currentAgentId || document.getElementById('agentId').value;
+            if (!agentId) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/hospitals/${agentId}/calendar/status`);
+                if (response.ok) {
+                    const data = await response.json();
+                    updateCalendarStatus(data.connected, data.email);
+                }
+            } catch (error) {
+                console.error('Error checking calendar status:', error);
+            }
+        }
+
+        // Alerts
+        function showSuccess(message) {
+            const alert = document.getElementById('alertSuccess');
+            document.getElementById('successMessage').textContent = message;
+            alert.classList.remove('hidden');
+            setTimeout(() => alert.classList.add('hidden'), 3000);
+        }
+
+        function showError(message) {
+            const alert = document.getElementById('alertError');
+            document.getElementById('errorMessage').textContent = message;
+            alert.classList.remove('hidden');
+            setTimeout(() => alert.classList.add('hidden'), 3000);
+        }
+
+        // Calendar callback listener
+        window.addEventListener('message', (event) => {
+            if (event.data.type === 'calendar_connected') {
+                calendarConnected = true;
+                showSuccess('Google Calendar connected!');
+            }
+        });
+    </script>
+</body>
+
+</html>

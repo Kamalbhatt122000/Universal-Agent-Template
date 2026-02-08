@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Agent Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-input: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1a2e 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-header .icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .card-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn-talk {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border-radius: 6px;
+        }
+
+        .btn-talk:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: scale(1.05);
+        }
+
+        .hospital-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .calendar-status {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: var(--bg-input);
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .calendar-status.connected {
+            border: 1px solid var(--success);
+        }
+
+        .calendar-status.disconnected {
+            border: 1px solid var(--warning);
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .status-dot.connected {
+            background: var(--success);
+        }
+
+        .status-dot.disconnected {
+            background: var(--warning);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .hospital-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .hospital-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            background: var(--bg-input);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hospital-item:hover {
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .hospital-item.selected {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .hospital-info h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .hospital-info p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .alert {
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+        }
+
+        .tab:hover {
+            border-color: var(--primary);
+        }
+
+        .tab.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .phone-number-input {
+            display: flex;
+            gap: 12px;
+        }
+
+        .phone-number-input input {
+            flex: 1;
+        }
+
+        .phone-number-input .btn {
+            white-space: nowrap;
+        }
+
+        .phone-list {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .phone-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 20px;
+            font-size: 0.875rem;
+        }
+
+        .phone-tag button {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 1rem;
+            line-height: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 Hospital Agent Admin</h1>
+            <p>Configure your hospital's AI voice assistant</p>
+        </div>
+
+        <!-- Alert Messages -->
+        <div id="alertSuccess" class="alert alert-success hidden">
+            <span>✓</span>
+            <span id="successMessage">Configuration saved successfully!</span>
+        </div>
+        <div id="alertError" class="alert alert-error hidden">
+            <span>✕</span>
+            <span id="errorMessage">An error occurred.</span>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('hospitals')">My Hospitals</div>
+            <div class="tab" onclick="showTab('new')">+ Add New Hospital</div>
+        </div>
+
+        <!-- Hospital List -->
+        <div id="hospitalListSection">
+            <div class="card">
+                <div class="card-header">
+                    <div class="icon">🏥</div>
+                    <h2>Your Hospitals</h2>
+                </div>
+                <div id="hospitalList" class="hospital-list">
+                    <!-- Populated dynamically -->
+                    <p style="color: var(--text-secondary); text-align: center; padding: 20px;">
+                        Loading hospitals...
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- New/Edit Hospital Form -->
+        <div id="hospitalFormSection" class="hidden">
+            <form id="hospitalForm">
+                <!-- Basic Info -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon">📋</div>
+                        <h2>Hospital Information</h2>
+                    </div>
+
+                    <input type="hidden" id="clientId" name="clientId">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="hospitalName">Hospital Name *</label>
+                            <input type="text" id="hospitalName" name="hospitalName" placeholder="Apollo Hospital"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="hospitalId">Hospital ID *</label>
+                            <input type="text" id="hospitalId" name="hospitalId" placeholder="hospital_apollo" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="greeting">Greeting Message</label>
+                        <textarea id="greeting" name="greeting"
+                            placeholder="Hello, thank you for calling Apollo Hospital. How may I help you today?"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="language">Language</label>
+                            <select id="language" name="language">
+                                <option value="english">English</option>
+                                <option value="hindi">Hindi</option>
+                                <option value="french">French</option>
+                                <option value="german">German</option>
+                                <option value="spanish">Spanish</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="voiceTone">Voice Tone</label>
+                            <select id="voiceTone" name="voiceTone">
+                                <option value="calm">Calm</option>
+                                <option value="professional">Professional</option>
+                                <option value="friendly">Friendly</option>
+                                <option value="reassuring">Reassuring</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phone Numbers -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon">📞</div>
+                        <h2>Phone Numbers</h2>
+                    </div>
+
+                    <p style="color: var(--text-secondary); margin-bottom: 16px;">
+                        Add the phone numbers that will route to this hospital's agent.
+                    </p>
+
+                    <div class="phone-number-input">
+                        <input type="tel" id="phoneInput" placeholder="+91-1111-111111">
+                        <button type="button" class="btn btn-primary" onclick="addPhoneNumber()">Add</button>
+                    </div>
+
+                    <div id="phoneList" class="phone-list">
+                        <!-- Phone tags will be added here -->
+                    </div>
+                </div>
+
+                <!-- Google Calendar -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon">📅</div>
+                        <h2>Google Calendar Integration</h2>
+                    </div>
+
+                    <p style="color: var(--text-secondary); margin-bottom: 16px;">
+                        Connect your Google Calendar to enable appointment booking.
+                    </p>
+
+                    <div id="calendarStatus" class="calendar-status disconnected">
+                        <div class="status-dot disconnected"></div>
+                        <div>
+                            <strong>Not Connected</strong>
+                            <p style="font-size: 0.875rem; color: var(--text-secondary);">
+                                Click below to connect your Google Calendar
+                            </p>
+                        </div>
+                    </div>
+
+                    <button type="button" id="connectCalendarBtn" class="btn btn-success btn-full"
+                        onclick="connectGoogleCalendar()">
+                        🔗 Connect Google Calendar
+                    </button>
+                    <button type="button" id="disconnectCalendarBtn" class="btn btn-danger btn-full hidden"
+                        onclick="disconnectGoogleCalendar()">
+                        ✕ Disconnect Calendar
+                    </button>
+                </div>
+
+                <!-- Talk to Agent -->
+                <div class="card" id="talkToAgentCard" style="display: none;">
+                    <div class="card-header">
+                        <div class="icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">🎙️
+                        </div>
+                        <h2>Test Your Agent</h2>
+                    </div>
+
+                    <p style="color: var(--text-secondary); margin-bottom: 16px;">
+                        Start a voice conversation with your hospital's AI agent to test the configuration.
+                    </p>
+
+                    <button type="button" id="talkToAgentBtn" class="btn btn-success btn-full"
+                        onclick="startAgentCall()">
+                        🎤 Talk to Agent
+                    </button>
+                </div>
+
+                <!-- Submit -->
+                <div class="card">
+                    <button type="submit" class="btn btn-primary btn-full">
+                        💾 Save Hospital Configuration
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Voice Call Modal -->
+    <div id="callModal" class="call-modal hidden">
+        <div class="call-modal-content">
+            <div class="call-avatar">
+                <div class="call-avatar-inner" id="callAvatar">🏥</div>
+            </div>
+            <h2 id="callHospitalName">Connecting...</h2>
+            <p id="callStatus" class="call-status">Initializing call...</p>
+
+            <div id="callTimer" class="call-timer hidden">00:00</div>
+
+            <div class="call-controls">
+                <button id="muteBtn" class="call-btn" onclick="toggleMute()" title="Mute">
+                    🎤
+                </button>
+                <button id="endCallBtn" class="call-btn call-btn-end" onclick="endCall()" title="End Call">
+                    📞
+                </button>
+            </div>
+
+            <audio id="remoteAudio" autoplay></audio>
+        </div>
+    </div>
+
+    <style>
+        /* Voice Call Modal Styles */
+        .call-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .call-modal.hidden {
+            display: none !important;
+        }
+
+        .call-modal-content {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .call-avatar {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse-ring 2s infinite;
+        }
+
+        .call-avatar-inner {
+            font-size: 48px;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 20px rgba(99, 102, 241, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+            }
+        }
+
+        .call-modal-content h2 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .call-status {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .call-timer {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 32px;
+            color: var(--success);
+        }
+
+        .call-controls {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+        }
+
+        .call-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--bg-card);
+        }
+
+        .call-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .call-btn-end {
+            background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%);
+            transform: rotate(135deg);
+        }
+
+        .call-btn-end:hover {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+        }
+
+        .call-btn.muted {
+            background: var(--danger);
+        }
+    </style>
+
+    <!-- LiveKit Client SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/livekit-client@2.1.2/dist/livekit-client.umd.min.js"></script>
+
+    <script>
+        // API Base URL
+        const API_BASE = window.location.origin;
+
+        // State
+        let hospitals = [];
+        let phoneNumbers = [];
+        let currentHospitalId = null;
+        let calendarConnected = false;
+
+        // Voice Call State
+        let livekitRoom = null;
+        let localAudioTrack = null;
+        let callStartTime = null;
+        let callTimerInterval = null;
+        let isMuted = false;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadHospitals();
+            document.getElementById('hospitalForm').addEventListener('submit', saveHospital);
+        });
+
+        // Tab switching
+        function showTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+
+            if (tab === 'hospitals') {
+                document.querySelectorAll('.tab')[0].classList.add('active');
+                document.getElementById('hospitalListSection').classList.remove('hidden');
+                document.getElementById('hospitalFormSection').classList.add('hidden');
+                loadHospitals();
+            } else {
+                document.querySelectorAll('.tab')[1].classList.add('active');
+                document.getElementById('hospitalListSection').classList.add('hidden');
+                document.getElementById('hospitalFormSection').classList.remove('hidden');
+                resetForm();
+            }
+        }
+
+        // Load hospitals
+        async function loadHospitals() {
+            try {
+                const response = await fetch(`${API_BASE}/api/hospitals`);
+                hospitals = await response.json();
+                renderHospitalList();
+            } catch (error) {
+                console.error('Error loading hospitals:', error);
+                document.getElementById('hospitalList').innerHTML = `
+                    <p style="color: var(--text-secondary); text-align: center; padding: 20px;">
+                        No hospitals configured yet. Click "Add New Hospital" to get started.
+                    </p>
+                `;
+            }
+        }
+
+        // Render hospital list
+        function renderHospitalList() {
+            const list = document.getElementById('hospitalList');
+
+            if (!hospitals || hospitals.length === 0) {
+                list.innerHTML = `
+                    <p style="color: var(--text-secondary); text-align: center; padding: 20px;">
+                        No hospitals configured yet. Click "Add New Hospital" to get started.
+                    </p>
+                `;
+                return;
+            }
+
+            list.innerHTML = hospitals.map(h => `
+                <div class="hospital-item" onclick="editHospital('${h.client_id}')">
+                    <div class="hospital-info">
+                        <h3>${h.client_name}</h3>
+                        <p>${h.phone_numbers?.join(', ') || 'No phone numbers'}</p>
+                    </div>
+                    <div class="hospital-actions">
+                        <span class="badge ${h.calendar_connected ? 'badge-success' : 'badge-warning'}">
+                            ${h.calendar_connected ? '📅 Connected' : '⚠️ No Calendar'}
+                        </span>
+                        ${h.calendar_connected ? `
+                            <button class="btn btn-talk" onclick="event.stopPropagation(); startAgentCallFromList('${h.client_id}', '${h.client_name}')" title="Talk to Agent">
+                                🎤 Talk
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Edit hospital
+        async function editHospital(clientId) {
+            try {
+                const response = await fetch(`${API_BASE}/api/hospitals/${clientId}`);
+                const hospital = await response.json();
+
+                // IMPORTANT: Show the form tab FIRST (this calls resetForm)
+                // Then populate the fields AFTER
+                showTab('new');
+                document.querySelectorAll('.tab')[1].textContent = 'Edit Hospital';
+
+                // Now populate the form with hospital data
+                currentHospitalId = clientId;
+                document.getElementById('clientId').value = clientId;
+                document.getElementById('hospitalId').value = hospital.client_id;
+                document.getElementById('hospitalId').disabled = true;
+                document.getElementById('hospitalName').value = hospital.client_name;
+                document.getElementById('greeting').value = hospital.greeting || '';
+                document.getElementById('language').value = hospital.language?.language || 'english';
+                document.getElementById('voiceTone').value = hospital.voice?.tone || 'calm';
+
+                phoneNumbers = hospital.phone_numbers || [];
+                renderPhoneNumbers();
+
+                updateCalendarStatus(hospital.calendar_connected, hospital.calendar_email);
+                updateTalkToAgentCard();
+
+            } catch (error) {
+                console.error('Error loading hospital:', error);
+                showError('Error loading hospital details');
+            }
+        }
+
+        // Reset form
+        function resetForm() {
+            currentHospitalId = null;
+            document.getElementById('hospitalForm').reset();
+            document.getElementById('hospitalId').disabled = false;
+            phoneNumbers = [];
+            renderPhoneNumbers();
+            updateCalendarStatus(false);
+            updateTalkToAgentCard();
+            document.querySelectorAll('.tab')[1].textContent = '+ Add New Hospital';
+        }
+
+        // Phone numbers
+        function addPhoneNumber() {
+            const input = document.getElementById('phoneInput');
+            const phone = input.value.trim();
+
+            if (phone && !phoneNumbers.includes(phone)) {
+                phoneNumbers.push(phone);
+                renderPhoneNumbers();
+                input.value = '';
+            }
+        }
+
+        function removePhoneNumber(phone) {
+            phoneNumbers = phoneNumbers.filter(p => p !== phone);
+            renderPhoneNumbers();
+        }
+
+        function renderPhoneNumbers() {
+            const list = document.getElementById('phoneList');
+            list.innerHTML = phoneNumbers.map(phone => `
+                <span class="phone-tag">
+                    📞 ${phone}
+                    <button type="button" onclick="removePhoneNumber('${phone}')">&times;</button>
+                </span>
+            `).join('');
+        }
+
+        // Calendar
+        function updateCalendarStatus(connected, email = null) {
+            calendarConnected = connected;
+            const status = document.getElementById('calendarStatus');
+            const connectBtn = document.getElementById('connectCalendarBtn');
+            const disconnectBtn = document.getElementById('disconnectCalendarBtn');
+
+            if (connected) {
+                status.className = 'calendar-status connected';
+                status.innerHTML = `
+                    <div class="status-dot connected"></div>
+                    <div>
+                        <strong>✓ Connected</strong>
+                        <p style="font-size: 0.875rem; color: var(--text-secondary);">
+                            ${email || 'Google Calendar connected'}
+                        </p>
+                    </div>
+                `;
+                connectBtn.classList.add('hidden');
+                disconnectBtn.classList.remove('hidden');
+            } else {
+                status.className = 'calendar-status disconnected';
+                status.innerHTML = `
+                    <div class="status-dot disconnected"></div>
+                    <div>
+                        <strong>Not Connected</strong>
+                        <p style="font-size: 0.875rem; color: var(--text-secondary);">
+                            Click below to connect your Google Calendar
+                        </p>
+                    </div>
+                `;
+                connectBtn.classList.remove('hidden');
+                disconnectBtn.classList.add('hidden');
+            }
+        }
+
+        async function connectGoogleCalendar() {
+            console.log('connectGoogleCalendar called');
+            const hospitalId = document.getElementById('hospitalId').value;
+            console.log('hospitalId:', hospitalId);
+            console.log('currentHospitalId:', currentHospitalId);
+
+            if (!hospitalId) {
+                showError('Please enter a Hospital ID first');
+                return;
+            }
+
+            // Check if this is a new hospital (not saved yet)
+            if (!currentHospitalId) {
+                showError('Please save the hospital configuration first before connecting Google Calendar');
+                return;
+            }
+
+            try {
+                console.log('Fetching auth URL...');
+                const response = await fetch(`${API_BASE}/api/hospitals/${hospitalId}/calendar/auth-url`);
+                console.log('Response status:', response.status);
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    console.log('Error response:', errorData);
+                    if (response.status === 404) {
+                        showError('Hospital not found. Please save the hospital configuration first.');
+                    } else {
+                        showError(errorData.detail || 'Error connecting to Google Calendar');
+                    }
+                    return;
+                }
+
+                const data = await response.json();
+                console.log('Auth URL received:', data.auth_url);
+
+                // Open OAuth popup
+                const popup = window.open(data.auth_url, 'Connect Google Calendar', 'width=600,height=700');
+                console.log('Popup opened:', popup);
+
+                if (!popup) {
+                    showError('Popup was blocked. Please allow popups for this site.');
+                }
+
+            } catch (error) {
+                console.error('Error in connectGoogleCalendar:', error);
+                showError('Error connecting to Google Calendar: ' + error.message);
+            }
+        }
+
+        async function disconnectGoogleCalendar() {
+            const hospitalId = document.getElementById('hospitalId').value;
+
+            if (!hospitalId) return;
+
+            try {
+                await fetch(`${API_BASE}/api/hospitals/${hospitalId}/calendar/disconnect`, {
+                    method: 'POST'
+                });
+                updateCalendarStatus(false);
+                showSuccess('Calendar disconnected');
+            } catch (error) {
+                showError('Error disconnecting calendar');
+            }
+        }
+
+        // Save hospital
+        async function saveHospital(e) {
+            e.preventDefault();
+
+            const data = {
+                client_id: document.getElementById('hospitalId').value,
+                client_name: document.getElementById('hospitalName').value,
+                greeting: document.getElementById('greeting').value,
+                phone_numbers: phoneNumbers,
+                language: {
+                    language: document.getElementById('language').value
+                },
+                voice: {
+                    tone: document.getElementById('voiceTone').value
+                },
+                sector: {
+                    sector: 'healthcare'
+                },
+                role: {
+                    role: 'receptionist'
+                }
+            };
+
+            try {
+                const method = currentHospitalId ? 'PUT' : 'POST';
+                const url = currentHospitalId
+                    ? `${API_BASE}/api/hospitals/${currentHospitalId}`
+                    : `${API_BASE}/api/hospitals`;
+
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    showSuccess('Hospital configuration saved successfully!');
+                    setTimeout(() => showTab('hospitals'), 1500);
+                } else {
+                    const error = await response.json();
+                    showError(error.detail || 'Error saving configuration');
+                }
+            } catch (error) {
+                showError('Error saving configuration');
+            }
+        }
+
+        // Alerts
+        function showSuccess(message) {
+            const alert = document.getElementById('alertSuccess');
+            document.getElementById('successMessage').textContent = message;
+            alert.classList.remove('hidden');
+            setTimeout(() => alert.classList.add('hidden'), 3000);
+        }
+
+        function showError(message) {
+            const alert = document.getElementById('alertError');
+            document.getElementById('errorMessage').textContent = message;
+            alert.classList.remove('hidden');
+            setTimeout(() => alert.classList.add('hidden'), 3000);
+        }
+
+        // Listen for OAuth callback message
+        window.addEventListener('message', (event) => {
+            if (event.data.type === 'calendar_connected') {
+                updateCalendarStatus(true, event.data.email);
+                showSuccess('Google Calendar connected successfully!');
+            }
+        });
+
+        // ============================================================
+        // Voice Call Functions
+        // ============================================================
+
+        // Start call from hospital list (without editing)
+        async function startAgentCallFromList(hospitalId, hospitalName) {
+            // Show call modal
+            const modal = document.getElementById('callModal');
+            modal.classList.remove('hidden');
+            document.getElementById('callHospitalName').textContent = hospitalName || 'Hospital Agent';
+            document.getElementById('callStatus').textContent = 'Getting call token...';
+            document.getElementById('callTimer').classList.add('hidden');
+
+            try {
+                // Get token from API
+                const response = await fetch(`${API_BASE}/api/hospitals/${hospitalId}/call/token`, {
+                    method: 'POST'
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.detail || 'Failed to get call token');
+                }
+
+                const data = await response.json();
+                console.log('Got call token:', data);
+
+                document.getElementById('callStatus').textContent = 'Connecting to room...';
+
+                // Create LiveKit room and connect
+                livekitRoom = new LivekitClient.Room({
+                    audioCaptureDefaults: {
+                        autoGainControl: true,
+                        echoCancellation: true,
+                        noiseSuppression: true,
+                    }
+                });
+
+                // Setup event listeners
+                setupRoomEventListeners();
+
+                // Connect to room
+                const wsUrl = `wss://${data.livekit_url}`;
+                await livekitRoom.connect(wsUrl, data.token);
+
+                document.getElementById('callStatus').textContent = 'Publishing audio...';
+
+                // Enable microphone
+                await livekitRoom.localParticipant.setMicrophoneEnabled(true);
+
+                document.getElementById('callStatus').textContent = 'Waiting for agent to join...';
+
+            } catch (error) {
+                console.error('Error starting call:', error);
+                showError('Failed to start call: ' + error.message);
+                document.getElementById('callModal').classList.add('hidden');
+            }
+        }
+
+        // Setup room event listeners (shared between both call methods)
+        function setupRoomEventListeners() {
+            livekitRoom.on(LivekitClient.RoomEvent.Connected, () => {
+                console.log('Connected to room');
+                document.getElementById('callStatus').textContent = 'Waiting for agent...';
+            });
+
+            livekitRoom.on(LivekitClient.RoomEvent.ParticipantConnected, (participant) => {
+                console.log('Participant connected:', participant.identity);
+                if (participant.identity.includes('agent') || participant.identity.includes('worker')) {
+                    document.getElementById('callStatus').textContent = 'Connected to agent';
+                    startCallTimer();
+                }
+            });
+
+            livekitRoom.on(LivekitClient.RoomEvent.TrackSubscribed, (track, publication, participant) => {
+                console.log('Track subscribed:', track.kind);
+                if (track.kind === 'audio') {
+                    const audioElement = document.getElementById('remoteAudio');
+                    track.attach(audioElement);
+                    document.getElementById('callStatus').textContent = 'In call with agent';
+                    if (!callStartTime) {
+                        startCallTimer();
+                    }
+                }
+            });
+
+            livekitRoom.on(LivekitClient.RoomEvent.Disconnected, () => {
+                console.log('Disconnected from room');
+                endCall();
+            });
+        }
+
+        // Start call from edit page
+        async function startAgentCall() {
+            const hospitalId = document.getElementById('hospitalId').value;
+            const hospitalName = document.getElementById('hospitalName').value;
+
+            if (!hospitalId || !currentHospitalId) {
+                showError('Please save the hospital configuration first');
+                return;
+            }
+
+            // Show call modal
+            const modal = document.getElementById('callModal');
+            modal.classList.remove('hidden');
+            document.getElementById('callHospitalName').textContent = hospitalName || 'Hospital Agent';
+            document.getElementById('callStatus').textContent = 'Getting call token...';
+            document.getElementById('callTimer').classList.add('hidden');
+
+            try {
+                // Get token from API
+                const response = await fetch(`${API_BASE}/api/hospitals/${hospitalId}/call/token`, {
+                    method: 'POST'
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.detail || 'Failed to get call token');
+                }
+
+                const data = await response.json();
+                console.log('Got call token:', data);
+
+                document.getElementById('callStatus').textContent = 'Connecting to room...';
+
+                // Create LiveKit room and connect
+                livekitRoom = new LivekitClient.Room({
+                    audioCaptureDefaults: {
+                        autoGainControl: true,
+                        echoCancellation: true,
+                        noiseSuppression: true,
+                    }
+                });
+
+                // Setup event listeners
+                livekitRoom.on(LivekitClient.RoomEvent.Connected, () => {
+                    console.log('Connected to room');
+                    document.getElementById('callStatus').textContent = 'Waiting for agent...';
+                });
+
+                livekitRoom.on(LivekitClient.RoomEvent.ParticipantConnected, (participant) => {
+                    console.log('Participant connected:', participant.identity);
+                    if (participant.identity.includes('agent') || participant.identity.includes('worker')) {
+                        document.getElementById('callStatus').textContent = 'Connected to agent';
+                        startCallTimer();
+                    }
+                });
+
+                livekitRoom.on(LivekitClient.RoomEvent.TrackSubscribed, (track, publication, participant) => {
+                    console.log('Track subscribed:', track.kind);
+                    if (track.kind === 'audio') {
+                        const audioElement = document.getElementById('remoteAudio');
+                        track.attach(audioElement);
+                        document.getElementById('callStatus').textContent = 'In call with agent';
+                        if (!callStartTime) {
+                            startCallTimer();
+                        }
+                    }
+                });
+
+                livekitRoom.on(LivekitClient.RoomEvent.Disconnected, () => {
+                    console.log('Disconnected from room');
+                    endCall();
+                });
+
+                // Connect to room
+                const wsUrl = `wss://${data.livekit_url}`;
+                await livekitRoom.connect(wsUrl, data.token);
+
+                document.getElementById('callStatus').textContent = 'Publishing audio...';
+
+                // Enable microphone
+                await livekitRoom.localParticipant.setMicrophoneEnabled(true);
+
+                document.getElementById('callStatus').textContent = 'Waiting for agent to join...';
+
+            } catch (error) {
+                console.error('Error starting call:', error);
+                showError('Failed to start call: ' + error.message);
+                document.getElementById('callModal').classList.add('hidden');
+            }
+        }
+
+        function startCallTimer() {
+            callStartTime = Date.now();
+            document.getElementById('callTimer').classList.remove('hidden');
+
+            callTimerInterval = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - callStartTime) / 1000);
+                const minutes = Math.floor(elapsed / 60).toString().padStart(2, '0');
+                const seconds = (elapsed % 60).toString().padStart(2, '0');
+                document.getElementById('callTimer').textContent = `${minutes}:${seconds}`;
+            }, 1000);
+        }
+
+        async function endCall() {
+            console.log('Ending call...');
+
+            // Stop timer
+            if (callTimerInterval) {
+                clearInterval(callTimerInterval);
+                callTimerInterval = null;
+            }
+            callStartTime = null;
+
+            // Disconnect from room
+            if (livekitRoom) {
+                await livekitRoom.disconnect();
+                livekitRoom = null;
+            }
+
+            // Reset mute state
+            isMuted = false;
+            document.getElementById('muteBtn').classList.remove('muted');
+            document.getElementById('muteBtn').textContent = '🎤';
+
+            // Hide modal
+            document.getElementById('callModal').classList.add('hidden');
+            document.getElementById('callTimer').textContent = '00:00';
+
+            showSuccess('Call ended');
+        }
+
+        async function toggleMute() {
+            if (!livekitRoom) return;
+
+            isMuted = !isMuted;
+            await livekitRoom.localParticipant.setMicrophoneEnabled(!isMuted);
+
+            const muteBtn = document.getElementById('muteBtn');
+            if (isMuted) {
+                muteBtn.classList.add('muted');
+                muteBtn.textContent = '🔇';
+            } else {
+                muteBtn.classList.remove('muted');
+                muteBtn.textContent = '🎤';
+            }
+        }
+
+        // Show/hide Talk to Agent card based on whether hospital is saved
+        function updateTalkToAgentCard() {
+            const card = document.getElementById('talkToAgentCard');
+            if (currentHospitalId) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+
+</html>

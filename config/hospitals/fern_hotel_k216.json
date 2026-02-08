@@ -1,0 +1,23 @@
+{
+  "client_id": "fern_hotel_k216",
+  "client_name": "Fern Hotel",
+  "greeting": "Hello, thank you for calling Fern Hotel. How may I assist you today?",
+  "phone_numbers": [],
+  "language": {
+    "language": "spanish",
+    "accent": "neutral"
+  },
+  "voice": {
+    "tone": "professional",
+    "speech_rate": 1.0
+  },
+  "sector": {
+    "sector": "hospitality"
+  },
+  "role": {
+    "role": "customer_support"
+  },
+  "custom_instructions": null,
+  "updated_at": "2026-02-08T15:44:01.203722",
+  "created_at": "2026-02-08T15:44:01.203722"
+}

@@ -1,0 +1,13 @@
+{
+    "trunk": {
+        "name": "Twilio Outbound Trunk (Secure)",
+        "address": "kamalbhatt345243.pstn.twilio.com",
+        "numbers": [
+            "+16613681882"
+        ],
+        "authUsername": "bhattkamal@gmail.com",
+        "authPassword": "Kamalbhatt@123456",
+        "transport": 3,
+        "mediaEncryption": 2
+    }
+}

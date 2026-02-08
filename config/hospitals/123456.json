@@ -1,0 +1,23 @@
+{
+  "client_id": "123456",
+  "client_name": "Momo Stall",
+  "greeting": "Hi I am from momo shop",
+  "phone_numbers": [],
+  "language": {
+    "language": "english",
+    "accent": "neutral"
+  },
+  "voice": {
+    "tone": "professional",
+    "speech_rate": 1.0
+  },
+  "sector": {
+    "sector": "restaurant"
+  },
+  "role": {
+    "role": "receptionist"
+  },
+  "custom_instructions": null,
+  "created_at": "2026-02-08T15:23:58.145761",
+  "updated_at": "2026-02-08T15:24:04.466231"
+}

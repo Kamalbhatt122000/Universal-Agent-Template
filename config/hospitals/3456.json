@@ -1,0 +1,25 @@
+{
+  "client_id": "3456",
+  "client_name": "AIIMS",
+  "greeting": "Hello I am your voice assistant from AIIMS",
+  "phone_numbers": [
+    "8765432145"
+  ],
+  "language": {
+    "language": "english",
+    "accent": "neutral"
+  },
+  "voice": {
+    "tone": "calm",
+    "speech_rate": 1.0
+  },
+  "sector": {
+    "sector": "healthcare"
+  },
+  "role": {
+    "role": "receptionist"
+  },
+  "custom_instructions": null,
+  "created_at": "2026-02-07T20:42:52.623734",
+  "updated_at": "2026-02-07T20:43:24.778234"
+}

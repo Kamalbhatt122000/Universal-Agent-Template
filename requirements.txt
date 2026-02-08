@@ -1,0 +1,30 @@
+# Core dependencies
+livekit-agents>=0.8.0
+livekit-plugins-google>=0.8.0
+livekit-plugins-silero>=0.7.0
+
+# API Server
+fastapi>=0.109.0
+uvicorn>=0.27.0
+
+# Configuration & Validation
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+pyyaml>=6.0.1
+
+# Database (optional, for future persistence)
+sqlalchemy>=2.0.25
+
+# Utilities
+python-dotenv>=1.0.0
+httpx>=0.26.0
+
+# Google Calendar Integration
+google-api-python-client>=2.100.0
+google-auth-httplib2>=0.1.1
+google-auth-oauthlib>=1.0.0
+
+# Development
+pytest>=7.4.0
+pytest-asyncio>=0.23.0
+watchdog>=6.0.0

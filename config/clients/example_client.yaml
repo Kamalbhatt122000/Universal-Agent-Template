@@ -1,0 +1,165 @@
+# Example Client Configuration
+# Copy this file and customize for each client deployment
+
+# Metadata
+client_id: "example_clinic_001"
+client_name: "Example Medical Clinic"
+version: "1.0.0"
+
+# Language Settings
+language:
+  language: english
+  accent: american_english
+  date_format: "MM/DD/YYYY"
+  time_format: "12h"
+  currency_symbol: "$"
+
+# Voice Personality
+voice:
+  tone: calm
+  speech_rate: 0.95
+  formality_level: 6
+  empathy_level: 8
+
+# Agent Role
+role:
+  role: receptionist
+  authority_level: 4
+  explanation_depth: 5
+  can_make_recommendations: false
+  can_make_decisions: false
+
+# Business Sector
+sector:
+  sector: healthcare
+  compliance_level: 9
+  is_regulated: true
+  requires_disclaimer: true
+
+# Conversation Flow
+conversation_flow:
+  start_node: "greeting"
+  max_turns: 15
+  collect_summary: true
+  nodes:
+    greeting:
+      id: "greeting"
+      node_type: "message"
+      content: "Hello, thank you for calling Example Medical Clinic. How may I help you today?"
+      next_node: "identify_purpose"
+    
+    identify_purpose:
+      id: "identify_purpose"
+      node_type: "question"
+      question:
+        id: "purpose_q"
+        text: "Are you calling to schedule an appointment, inquire about an existing appointment, or do you have a general question?"
+        question_type: "single_choice"
+        options:
+          - "schedule"
+          - "existing"
+          - "question"
+        required: true
+      conditions:
+        schedule: "get_patient_info"
+        existing: "get_appointment_details"
+        question: "handle_question"
+    
+    get_patient_info:
+      id: "get_patient_info"
+      node_type: "question"
+      question:
+        id: "patient_name"
+        text: "May I have your full name please?"
+        question_type: "open"
+        required: true
+      next_node: "get_preferred_date"
+    
+    get_preferred_date:
+      id: "get_preferred_date"
+      node_type: "question"
+      question:
+        id: "preferred_date"
+        text: "What date and time would work best for you?"
+        question_type: "open"
+        required: true
+      next_node: "confirm_details"
+    
+    get_appointment_details:
+      id: "get_appointment_details"
+      node_type: "question"
+      question:
+        id: "existing_appt"
+        text: "Can you provide your name and appointment date?"
+        question_type: "open"
+        required: true
+      next_node: "escalate_existing"
+    
+    escalate_existing:
+      id: "escalate_existing"
+      node_type: "escalate"
+      content: "Let me transfer you to our scheduling team for assistance with your existing appointment."
+    
+    handle_question:
+      id: "handle_question"
+      node_type: "question"
+      question:
+        id: "general_q"
+        text: "What would you like to know?"
+        question_type: "open"
+        required: true
+      next_node: "attempt_answer"
+    
+    attempt_answer:
+      id: "attempt_answer"
+      node_type: "message"
+      content: "Let me help you with that information."
+      next_node: "end_call"
+    
+    confirm_details:
+      id: "confirm_details"
+      node_type: "message"
+      content: "Thank you. I've noted your preferences. Someone from our team will call you back shortly to confirm your appointment."
+      next_node: "end_call"
+    
+    end_call:
+      id: "end_call"
+      node_type: "message"
+      content: "Is there anything else I can help you with today?"
+
+# Escalation Settings
+escalation:
+  enabled: true
+  triggers:
+    max_unclear_responses: 2
+    max_unanswered_questions: 2
+    urgency_keywords:
+      - emergency
+      - urgent
+      - pain
+      - severe
+    explicit_request_phrases:
+      - speak to someone
+      - real person
+      - staff
+  destinations:
+    - destination_type: call_center
+      value: "+1-555-0100"
+      priority: 1
+      availability_hours: "9AM-5PM EST"
+    - destination_type: emergency_line
+      value: "+1-555-0911"
+      priority: 10
+  include_transcript: true
+  include_summary: true
+
+# Interaction Modes
+enable_voice: true
+enable_text: true
+
+# Custom Instructions (appended to system prompt)
+custom_instructions: |
+  Always be polite and professional.
+  Never provide medical advice or diagnoses.
+  If the caller mentions chest pain, difficulty breathing, or other emergency symptoms,
+  immediately escalate to emergency services.
